@@ -1,0 +1,76 @@
+
+.social-float {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+  pointer-events: none; /* allow underlying clicks except on buttons */
+  background: #f5f5f5;
+  border-top: 1px solid #ddd;
+}
+
+.follow-pill {
+  pointer-events: auto;
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transform: translateY(2px);
+}
+
+.social-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform .14s cubic-bezier(.2,.9,.2,1), box-shadow .14s ease;
+  transform-origin: center right;
+}
+
+.social-btn:hover { transform: translateX(-6px) scale(1.03); }
+
+.social-btn .icon { display: inline-flex; align-items: center; justify-content: center; }
+
+.social-btn .label {
+  position: absolute;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  background: rgba(0,0,0,0.86);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease, transform .12s cubic-bezier(.2,.9,.2,1);
+}
+
+.social-btn:hover .label { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+.social-btn.facebook { background: rgba(24,119,242,0.95); }
+.social-btn.twitter { background: rgba(29,161,242,0.95); }
+.social-btn.instagram { background: radial-gradient(circle at 30% 10%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+
+
+@media (max-width: 520px) {
+  .social-float { right: 12px; bottom: 12px; }
+  .social-btn { width: 46px; height: 46px; }
+  .social-btn .label { display: none; }
+  .follow-pill { display: none; }
+}

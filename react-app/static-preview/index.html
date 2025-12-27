@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Static Preview</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React and Babel from CDN for quick static preview (no build step) -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      function Header(){
+        return (
+          <header className="container">
+            <h1>Static Preview</h1>
+          </header>
+        );
+      }
+
+      function App(){
+        return (
+          <div className="app">
+            <Header />
+            <main className="container">
+              <section>
+                <h2>Welcome</h2>
+                <p>This is a static preview of the project (no npm required).</p>
+              </section>
+            </main>
+            <footer className="container">
+              <p>Open the browser to view — served locally.</p>
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

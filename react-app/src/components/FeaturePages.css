@@ -1,0 +1,97 @@
+/* Shared styles for all feature pages */
+.feature-page {
+    padding: 2rem;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.feature-header {
+    max-width: 1000px;
+    margin: 0 auto 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.feature-header h1 {
+    font-size: 2.5rem;
+    color: #333;
+}
+
+.back-btn {
+    background: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.back-btn:hover {
+    transform: translateX(-5px);
+}
+
+.feature-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Card Styles */
+.info-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.info-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.info-date,
+.info-badge {
+    font-size: 0.9rem;
+    color: #888;
+    background: #f1f3f5;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+}
+
+.info-body p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.highlight {
+    color: #339af0;
+    font-weight: 600;
+}
+
+/* Specific grids */
+.transfers-grid,
+.events-grid,
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}

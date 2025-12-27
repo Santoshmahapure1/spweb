@@ -1,0 +1,371 @@
+/* Base Variables for Consistency */
+:root {
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  /* Glass Background */
+  --nav-bg-dark: rgba(30, 30, 30, 0.85);
+  --nav-backdrop: blur(12px);
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --text-dark: #333;
+  --text-light: #f5f5f5;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Navbar Container */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--nav-bg);
+  backdrop-filter: var(--nav-backdrop);
+  -webkit-backdrop-filter: var(--nav-backdrop);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  padding: 0.8rem 0;
+}
+
+/* Dark Mode Support (if app supports it) */
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background: var(--nav-bg-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+.navbar.scrolled {
+  padding: 0.6rem 0;
+  box-shadow: var(--shadow-md);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+@media (prefers-color-scheme: dark) {
+  .navbar.scrolled {
+    background: rgba(30, 30, 30, 0.95);
+  }
+}
+
+.navbar-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.navbar-logo {
+  cursor: pointer;
+  z-index: 1001;
+  /* Above mobile menu */
+}
+
+.navbar-logo h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* Desktop Navigation Links */
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: pointer;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: var(--transition);
+}
+
+@media (prefers-color-scheme: dark) {
+  .nav-link {
+    color: var(--text-light);
+  }
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+.nav-link.active {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Actions Section */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  z-index: 1001;
+}
+
+.search-wrapper {
+  width: 240px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .icon-btn {
+    color: var(--text-light);
+  }
+}
+
+.icon-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Profile Menu */
+.profile-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .profile-btn {
+    color: var(--text-light);
+  }
+}
+
+.logout-btn-icon {
+  background: transparent;
+  border: 1px solid rgba(136, 136, 136, 0.3);
+  border-radius: 8px;
+  padding: 6px;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logout-btn-icon {
+    color: var(--text-light);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.logout-btn-icon:hover {
+  background: rgba(255, 59, 59, 0.1);
+  border-color: #ff3b3b;
+  color: #ff3b3b;
+}
+
+.login-btn {
+  background: var(--primary-color);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+  background: var(--secondary-color);
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mobile-toggle {
+    color: var(--text-light);
+  }
+}
+
+/* Mobile Nav Menu */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding-top: 80px;
+  transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mobile-nav {
+    background: rgba(18, 18, 18, 0.98);
+  }
+}
+
+.mobile-nav.open {
+  right: 0;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-search-container {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+.mobile-link {
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mobile-link {
+    color: var(--text-light);
+  }
+}
+
+.mobile-link.active {
+  color: var(--primary-color);
+  padding-left: 10px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.mobile-link:hover {
+  color: var(--primary-color);
+  transform: translateX(5px);
+}
+
+.mobile-divider {
+  border: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 10px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mobile-divider {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+
+  .navbar-links,
+  .profile-name,
+  .profile-menu {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .nav-link {
+    display: none;
+  }
+
+  .search-wrapper {
+    width: 200px;
+    /* Smaller search on tablet */
+  }
+}
+
+@media (max-width: 600px) {
+  .search-wrapper {
+    display: none;
+    /* Hide search in main bar on small mobile, move to mobile menu if needed (not implemented yet to save space) */
+    /* Alternatively, adjust width: */
+    /* width: 140px; */
+  }
+
+  .navbar-logo h1 {
+    font-size: 1.3rem;
+  }
+
+  .navbar-actions {
+    gap: 0.8rem;
+  }
+}
